@@ -1,0 +1,8 @@
+Total Customers = DISTINCTCOUNT(Customers[Customer_ID])
+High Risk Customers = CALCULATE([Total Customers], KEEPFILTERS(Customers[Credit_Score] = "Poor"))
+High Risk Percentage = DIVIDE([High Risk Customers], [Total Customers])
+Average Income = AVERAGE(Customers[Annual_Income])
+Total Debt = SUM(Customers[Outstanding_Debt])
+Average Debt = AVERAGE(Customers[Outstanding_Debt])
+Average Utilization = AVERAGE(Customers[Credit_Utilization_Ratio])
+Average Delays = AVERAGE(Customers[Num_of_Delayed_Payment])
